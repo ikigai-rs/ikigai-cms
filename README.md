@@ -36,6 +36,18 @@ SELECT ?x WHERE { ?x <http://purl.org/dc/elements/1.1/subject> "wasm" }
   cuts here): the input arrives by value and is the cache key, and the file's thread
   lives on the file's representation upstream of the pipe.
 
+## 0.6.0 (unreleased)
+
+Moved to ikigai-core 0.5.7 (the core 0.5 cascade; 0.5.7 turns clean reuse on by
+default) and `ikigai-conformance` 0.16.0, its conformance release on core 0.5.
+Core types are part of this crate's public API, so consumers must adopt this
+breaking minor release together with core 0.5. No source change was needed: this
+crate does not call `Invocation::time_left`, the one behavior change in core 0.5.
+
+Also carries the change from 0.5.1, never published: a `:TAG+:` or `:TAGS+:`
+property line now adds its tags to the bookmark, as org-mode's property
+continuation means, instead of being ignored.
+
 ## 0.5.0 (2026-11-21)
 
 Moves to `ikigai-core` 0.4.0 (scope opacity, structured denials; the core 0.4.0
