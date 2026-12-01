@@ -1,6 +1,6 @@
 [package]
 name = "ikigai-cms"
-version = "0.5.1"
+version = "0.6.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 description = "Semantic-CMS transreptors for ikigai (urn:cms:*): turn personal content — org-mode bookmarks, notes, library metadata — into ONE RDF graph where everything is a tagged, linkable, queryable resource. First endpoint: org bookmarks -> RDF on the dc:subject tag axis a Zotero export already speaks."
@@ -18,12 +18,14 @@ categories = ["wasm"]
 # The old 0.2 pin excluded this release under 0.x caret rules.
 # core 0.4.0 (scope opacity, structured denials; the cascade, epic #3893). The
 # 0.3 pin excluded it under 0.x caret rules.
-ikigai-core = "0.4.0"
+# The core 0.5 cascade: 0.5.7 = clean reuse on by default.
+ikigai-core = "0.5.7"
 
 [dev-dependencies]
 futures = "0.3"
 # The module recipe as one test (`tests/conformance.rs`): every endpoint this crate
-# binds, every action each declares, every checkable rule at once. 0.15 is the
-# conformance release on core 0.4.0 (the cascade); BODIES and BODY-INPUTS remain
-# enabled by default.
-ikigai-conformance = "0.15.0"
+# binds, every action each declares, every checkable rule at once. 0.16 is the
+# conformance release on core 0.5 (the core 0.5 cascade); 0.15 linked core 0.4, a
+# second ikigai-core beside the one above. BODIES and BODY-INPUTS remain enabled
+# by default.
+ikigai-conformance = "0.16.0"
